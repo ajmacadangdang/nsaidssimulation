@@ -1,0 +1,1022 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NSAIDs in Dogs and Cats: Balancing Pain Relief and Patient Safety</title>
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  NSAIDs in Dogs and Cats: Balancing Pain Relief and Patient Safety  ║
+  ║  Standalone interactive simulation for veterinary students          ║
+  ║  University of Florida – College of Veterinary Medicine             ║
+  ╠══════════════════════════════════════════════════════════════════════╣
+  ║  WCAG 2.1 AA MANUAL-TEST CHECKLIST                                  ║
+  ║  The following items cannot be verified programmatically and must   ║
+  ║  be tested by a human evaluator:                                    ║
+  ║                                                                     ║
+  ║  1.4.3  Colour contrast – verify all text/background pairs ≥ 4.5:1 ║
+  ║         (small text) and ≥ 3:1 (large text / UI components).        ║
+  ║         Suggested tool: WebAIM Contrast Checker.                   ║
+  ║  1.4.4  Resize text – confirm layout remains usable at 200% zoom.  ║
+  ║  1.4.10 Reflow – confirm single-column layout at 320 px width.     ║
+  ║  2.1.1  Keyboard – confirm every interactive element is reachable  ║
+  ║         and operable with Tab / Shift-Tab / Enter / Space.          ║
+  ║  2.4.3  Focus order – confirm logical, sequential focus movement.  ║
+  ║  2.4.7  Focus visible – confirm visible focus indicator on every   ║
+  ║         focusable element in all supported browsers.                ║
+  ║  3.1.1  Language – confirm lang="en" is accurate for content.      ║
+  ║  3.3.1  Error identification – confirm feedback messages are        ║
+  ║         announced by screen reader (live-region smoke test).        ║
+  ║  4.1.2  Name/role/value – test with screen reader (NVDA/VoiceOver) ║
+  ║         to confirm all interactive controls have accessible names.  ║
+  ║  4.1.3  Status messages – confirm aria-live regions are announced  ║
+  ║         without moving focus.                                       ║
+  ║  MANUAL TEST: Glossary modal – confirm focus is trapped inside      ║
+  ║         modal while open and returns to trigger on close.           ║
+  ║  MANUAL TEST: Confirm no interaction requires drag-and-drop.        ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+<style>
+/* ── Design tokens ───────────────────────────────────────────────────── */
+:root {
+  --uf-blue:      #0021A5;
+  --uf-orange:    #FA4616;
+  --accent:       #0057B8;
+  --accent-dark:  #003F87;
+  --success:      #1A6B2E;
+  --success-bg:   #E9F5ED;
+  --warn:         #7A4100;
+  --warn-bg:      #FFF3CD;
+  --error:        #8B1A1A;
+  --error-bg:     #FDECEA;
+  --neutral:      #3D3D3D;
+  --bg:           #F5F7FA;
+  --card-bg:      #FFFFFF;
+  --border:       #CBD5E0;
+  --radius:       10px;
+  --shadow:       0 2px 8px rgba(0,0,0,.12);
+  --font:         'Segoe UI', system-ui, sans-serif;
+  --focus-ring:   0 0 0 3px #FA4616;
+}
+
+/* ── Reset / base ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--neutral);
+  min-height: 100vh;
+}
+h1 { font-size: clamp(1.3rem, 4vw, 1.9rem); }
+h2 { font-size: clamp(1.1rem, 3vw, 1.5rem); }
+h3 { font-size: 1.1rem; }
+p  { margin-block: .5rem; }
+a  { color: var(--accent); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 4px;
+}
+
+/* ── Skip link ───────────────────────────────────────────────────────── */
+#skip-link {
+  position: absolute;
+  top: -50px;
+  left: 0;
+  background: var(--uf-blue);
+  color: #fff;
+  padding: .5rem 1rem;
+  z-index: 9999;
+  border-radius: 0 0 var(--radius) 0;
+  transition: top .2s;
+}
+#skip-link:focus { top: 0; }
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+header {
+  background: var(--uf-blue);
+  color: #fff;
+  padding: .75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+header h1 { color: #fff; font-size: clamp(1rem,3vw,1.3rem); }
+.header-controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ── Progress stepper ────────────────────────────────────────────────── */
+#progress-bar-wrap {
+  background: var(--uf-blue);
+  padding: .5rem 1.25rem .75rem;
+  border-bottom: 3px solid var(--uf-orange);
+}
+.stepper {
+  display: flex;
+  gap: .25rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.stepper li {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  font-size: .78rem;
+  color: rgba(255,255,255,.65);
+  padding: .3rem .5rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.stepper li.active { background: var(--uf-orange); color: #fff; border-color: #fff; font-weight: 700; }
+.stepper li.done   { background: rgba(255,255,255,.18); color: #fff; }
+
+/* ── Main layout ─────────────────────────────────────────────────────── */
+main {
+  max-width: 860px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 3rem;
+}
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--font);
+  font-size: .95rem;
+  font-weight: 600;
+  padding: .55rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, transform .1s;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary  { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-outline  { background: transparent; border-color: var(--accent); color: var(--accent); }
+.btn-outline:hover { background: var(--accent); color: #fff; }
+.btn-orange   { background: var(--uf-orange); color: #fff; border-color: var(--uf-orange); }
+.btn-orange:hover { background: #c93c10; border-color: #c93c10; }
+.btn-ghost    { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; font-size: .85rem; padding: .4rem .9rem; }
+.btn-ghost:hover { background: rgba(255,255,255,.15); }
+.btn-sm { font-size: .82rem; padding: .35rem .8rem; }
+
+/* ── Choice buttons ──────────────────────────────────────────────────── */
+.choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: .8rem 1rem;
+  font-family: var(--font);
+  font-size: .95rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  margin-bottom: .6rem;
+  line-height: 1.5;
+}
+.choice-btn:hover:not(:disabled) { border-color: var(--accent); background: #EEF4FF; }
+.choice-btn.correct   { border-color: var(--success); background: var(--success-bg); }
+.choice-btn.incorrect { border-color: var(--error);   background: var(--error-bg); }
+.choice-btn:disabled  { opacity: .75; cursor: default; }
+
+/* ── Feedback boxes ──────────────────────────────────────────────────── */
+.feedback-box {
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin-top: 1rem;
+  font-size: .95rem;
+  line-height: 1.6;
+  border-left: 5px solid;
+}
+.fb-correct   { background: var(--success-bg); border-color: var(--success); color: #0F3D1C; }
+.fb-partial   { background: var(--warn-bg);    border-color: #C07C00;        color: var(--warn); }
+.fb-incorrect { background: var(--error-bg);   border-color: var(--error);   color: var(--error); }
+.fb-info      { background: #EEF4FF;           border-color: var(--accent);  color: #001E5A; }
+
+/* ── Toggle switch ───────────────────────────────────────────────────── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.toggle-label { font-weight: 600; }
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 54px;
+  height: 28px;
+}
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #ccc;
+  border-radius: 34px;
+  cursor: pointer;
+  transition: background .25s;
+  border: 2px solid transparent;
+}
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:focus-visible + .slider { box-shadow: var(--focus-ring); border-color: var(--uf-orange); }
+.slider::before {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  left: 2px; bottom: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .25s;
+}
+.switch input:checked + .slider::before { transform: translateX(26px); }
+.switch-state { font-size: .85rem; font-weight: 700; min-width: 20px; color: var(--accent); }
+
+/* ── Pathway diagram ─────────────────────────────────────────────────── */
+.pathway-diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pathway-svg-wrap {
+  display: flex;
+  flex-direction: column;
+  padding: .5rem 0;
+  min-width: 300px;
+}
+.pathway-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+.p-node {
+  background: #E9EEF8;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: .45rem .7rem;
+  font-size: .82rem;
+  font-weight: 600;
+  text-align: center;
+  min-width: 100px;
+  max-width: 140px;
+  line-height: 1.3;
+  transition: background .3s, border-color .3s, opacity .3s;
+  position: relative;
+}
+.p-node.inhibited { background: #FDECEA; border-color: var(--error); opacity: .6; }
+.p-node.inhibited::after {
+  content: '✕';
+  position: absolute;
+  top: -8px; right: -8px;
+  background: var(--error);
+  color: #fff;
+  border-radius: 50%;
+  width: 18px; height: 18px;
+  font-size: .7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  line-height: 18px;
+}
+.p-arrow {
+  font-size: 1.2rem;
+  color: var(--accent);
+  padding: 0 .3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.p-arrow.down {
+  display: flex;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin: 2px 0;
+}
+
+/* ── Effect panels ───────────────────────────────────────────────────── */
+.effect-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px,1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.effect-panel {
+  border-radius: 8px;
+  padding: .75rem;
+  border: 2px solid var(--border);
+  font-size: .84rem;
+  line-height: 1.5;
+  transition: border-color .3s, background .3s;
+}
+.effect-panel .ep-title { font-weight: 700; margin-bottom: .25rem; }
+.ep-nsaid { border-color: var(--accent); background: #EEF4FF; }
+.ep-no    { background: #F5F7FA; }
+
+/* ── Glossary ────────────────────────────────────────────────────────── */
+.glossary-term {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  cursor: help;
+  color: var(--accent-dark);
+}
+#glossary-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+#glossary-modal.open { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,.25);
+  padding: 1.5rem;
+  max-width: 540px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-box h2 { color: var(--uf-blue); margin-bottom: 1rem; }
+.modal-close {
+  position: absolute;
+  top: .75rem; right: .75rem;
+  background: none;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral);
+  transition: background .15s;
+}
+.modal-close:hover { background: var(--error-bg); }
+.glossary-list { list-style: none; }
+.glossary-list li { padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.glossary-list li:last-child { border-bottom: none; }
+.glossary-list strong { color: var(--uf-blue); }
+
+/* ── Case cards ──────────────────────────────────────────────────────── */
+.case-banner {
+  background: var(--uf-blue);
+  color: #fff;
+  border-radius: 8px 8px 0 0;
+  padding: .6rem 1rem;
+  font-weight: 700;
+  font-size: .88rem;
+  letter-spacing: .03em;
+  margin: -1.5rem -1.5rem .75rem;
+}
+.case-banner span { font-weight: 400; opacity: .8; margin-left: .5rem; }
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6rem;
+  margin: .75rem 0;
+}
+@media (max-width:480px) { .case-grid { grid-template-columns: 1fr; } }
+.case-item {
+  background: #F5F7FA;
+  border-radius: 6px;
+  padding: .5rem .75rem;
+  font-size: .88rem;
+}
+.case-item strong {
+  display: block;
+  color: var(--uf-blue);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ── Reflection ──────────────────────────────────────────────────────── */
+.reflection-box {
+  background: linear-gradient(135deg, #EEF4FF 0%, #FFF3F0 100%);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+.score-badge {
+  display: inline-block;
+  background: var(--uf-blue);
+  color: #fff;
+  border-radius: 20px;
+  padding: .3rem 1rem;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: .75rem;
+}
+
+/* ── Utility ─────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+.flex-gap  { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.mt1 { margin-top: 1rem; }
+.mt2 { margin-top: 1.5rem; }
+.conceptual-note {
+  font-size: .8rem;
+  color: #555;
+  font-style: italic;
+  margin-top: .5rem;
+  padding: .4rem .6rem;
+  background: var(--warn-bg);
+  border-radius: 6px;
+  border-left: 3px solid #C07C00;
+}
+.section-hidden { display: none !important; }
+
+@media (max-width: 600px) {
+  main { padding: 0 .75rem 2.5rem; }
+  .card { padding: 1.1rem; }
+  .case-banner { margin: -1.1rem -1.1rem .6rem; }
+}
+</style>
+</head>
+<body>
+
+<a id="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Glossary modal ─────────────────────────────────────────────────── -->
+<div id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+  <div class="modal-box">
+    <button class="modal-close" id="glossary-close" aria-label="Close glossary">✕</button>
+    <h2 id="glossary-modal-title">📖 Glossary</h2>
+    <ul class="glossary-list">
+      <li><strong>Arachidonic acid</strong> – A polyunsaturated fatty acid released from cell membrane phospholipids following tissue injury; it is the substrate for the COX enzymes.</li>
+      <li><strong>COX (Cyclooxygenase)</strong> – An enzyme (also called prostaglandin H synthase) that converts arachidonic acid to prostaglandins. Two main isoforms: COX-1 and COX-2.</li>
+      <li><strong>COX-1</strong> – The constitutively expressed isoform. Produces prostaglandins that protect the gastric mucosa, support platelet aggregation, and help maintain renal blood flow under certain conditions.</li>
+      <li><strong>COX-2</strong> – Primarily induced at sites of inflammation, though it also has constitutive expression in certain tissues (e.g., the kidney, brain, and reproductive tract). Responsible for most prostaglandins driving pain and inflammation.</li>
+      <li><strong>Prostaglandins (PGs)</strong> – Lipid signaling molecules derived from arachidonic acid via COX enzymes. Specific prostaglandins mediate inflammation (PGE₂, PGI₂), protect the gastric mucosa, and regulate renal blood flow.</li>
+      <li><strong>Thromboxane A₂ (TXA₂)</strong> – A COX-1 product in platelets that promotes platelet aggregation and vasoconstriction. NSAIDs that inhibit COX-1 can impair this pathway.</li>
+      <li><strong>NSAID</strong> – Nonsteroidal anti-inflammatory drug. A class of drugs that reduce inflammation, pain, and fever primarily by inhibiting COX enzymes. Individual NSAIDs differ in their COX-1 vs. COX-2 selectivity.</li>
+      <li><strong>COX selectivity</strong> – The relative degree to which a specific NSAID inhibits COX-1 vs. COX-2. Greater COX-2 selectivity is intended to reduce GI side effects, but selectivity ratios vary by species and assay method.</li>
+      <li><strong>Gastroprotection</strong> – Mucosal defense mechanisms in the stomach, partly maintained by COX-1-derived prostaglandins (stimulating mucus and bicarbonate secretion, maintaining mucosal blood flow).</li>
+      <li><strong>Renal prostaglandins</strong> – Under normal conditions, renal prostaglandins have a minor role. During physiological stress (dehydration, hypovolemia, heart failure), they become critical for maintaining afferent arteriolar dilation and glomerular filtration. NSAID use in these states can precipitate acute kidney injury.</li>
+      <li><strong>Contraindication</strong> – A condition in a patient that makes a particular treatment or procedure inadvisable.</li>
+      <li><strong>FDA</strong> – U.S. Food and Drug Administration. Regulates the approval and labeling of veterinary drugs in the United States.</li>
+      <li><strong>Extra-label use</strong> – Using an FDA-approved drug in a manner not specified in the approved labeling (different species, dose, indication). In veterinary medicine, extra-label use is governed by the Animal Medicinal Drug Use Clarification Act (AMDUCA).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── Header ─────────────────────────────────────────────────────────── -->
+<header>
+  <h1>NSAIDs in Dogs &amp; Cats</h1>
+  <div class="header-controls">
+    <button class="btn btn-ghost btn-sm" id="glossary-btn" aria-haspopup="dialog">📖 Glossary</button>
+    <button class="btn btn-ghost btn-sm" id="restart-btn" aria-label="Restart simulation from the beginning">↺ Restart</button>
+  </div>
+</header>
+
+<nav id="progress-bar-wrap" aria-label="Module progress">
+  <ol class="stepper" role="list">
+    <li id="step-0" class="active" aria-current="step">Intro</li>
+    <li id="step-1">1 · Explore the Science</li>
+    <li id="step-2">2 · Apply to a Patient</li>
+    <li id="step-3">3 · Reflect</li>
+  </ol>
+</nav>
+
+<main id="main-content" tabindex="-1">
+
+  <div id="live-region" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+  <!-- ── Screen 0: Introduction ──────────────────────────────────────── -->
+  <section id="screen-intro" aria-labelledby="intro-heading">
+    <div class="card">
+      <h2 id="intro-heading">Balancing Pain Relief and Patient Safety</h2>
+      <p>Welcome. This self-paced simulation is designed for first- and second-year veterinary students. You will explore how <span class="glossary-term" tabindex="0" data-term="NSAID">NSAIDs</span> work at the molecular level, apply that knowledge to two fictional clinical cases, and reflect on how mechanism shapes both benefit and risk.</p>
+      <p><strong>Estimated time:</strong> 5–10 minutes &nbsp;|&nbsp; <strong>Format:</strong> Interactive exploration + scenario questions</p>
+      <div class="feedback-box fb-info mt1">
+        <strong>Learning Outcomes</strong>
+        <ol style="margin-top:.4rem;padding-left:1.3rem;line-height:1.8">
+          <li>Explain how NSAIDs reduce pain and inflammation through <span class="glossary-term" tabindex="0" data-term="COX (Cyclooxygenase)">COX</span> inhibition and altered <span class="glossary-term" tabindex="0" data-term="Prostaglandins (PGs)">prostaglandin</span> synthesis.</li>
+          <li>Identify potential gastrointestinal, renal, and other clinically important adverse effects.</li>
+          <li>Compare relevant safety considerations for dogs and cats.</li>
+          <li>Recognize patient risk factors and apply this knowledge to appropriate clinical decisions.</li>
+        </ol>
+      </div>
+      <p class="conceptual-note">⚠️ Clinical note: This simulation is an educational tool only. It does not contain dosing information or prescribing instructions. Always consult current veterinary references, FDA-approved labeling, and clinical judgment for patient care.</p>
+      <div class="flex-gap mt2">
+        <button class="btn btn-primary" id="start-btn">Begin Simulation →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Screen 1: Explore the Science ──────────────────────────────── -->
+  <section id="screen-science" class="section-hidden" aria-labelledby="science-heading">
+    <div class="card">
+      <h2 id="science-heading">Module 1 – Explore the Science</h2>
+      <p>Toggle NSAID exposure below to see how inhibition of <span class="glossary-term" tabindex="0" data-term="COX (Cyclooxygenase)">COX</span> enzymes alters downstream <span class="glossary-term" tabindex="0" data-term="Prostaglandins (PGs)">prostaglandin</span> production and its effects. Use the selector to compare a predominantly COX-1 inhibiting agent with a more COX-2–selective agent.</p>
+      <p class="conceptual-note">⚠️ Conceptual model: This diagram illustrates biological principles, not a numerical pharmacokinetic simulation. NSAIDs within and across classes vary in their COX-1 vs. COX-2 selectivity and clinical effects. Species-specific differences are highlighted below.</p>
+
+      <div class="toggle-row">
+        <span class="toggle-label" id="type-label">Drug type:</span>
+        <div role="group" aria-labelledby="type-label" class="flex-gap">
+          <button class="btn btn-outline btn-sm" id="type-nonsel" aria-pressed="true">Non-selective NSAID</button>
+          <button class="btn btn-outline btn-sm" id="type-sel"    aria-pressed="false">More COX-2–selective NSAID</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label" id="nsaid-toggle-label">NSAID exposure:</span>
+        <label class="switch" aria-label="Toggle NSAID exposure on or off">
+          <input type="checkbox" id="nsaid-toggle" role="switch" aria-checked="false" aria-labelledby="nsaid-toggle-label" />
+          <span class="slider"></span>
+        </label>
+        <span class="switch-state" id="nsaid-state-label" aria-live="polite">OFF</span>
+      </div>
+
+      <div class="pathway-diagram" role="img" aria-labelledby="pathway-aria-label">
+        <p id="pathway-aria-label" class="sr-only">COX-prostaglandin pathway diagram. Tissue injury leads to arachidonic acid release. COX-1 and COX-2 enzymes convert arachidonic acid to prostaglandins. Toggling NSAID exposure shows which enzymes are inhibited and what downstream effects change.</p>
+        <div class="pathway-svg-wrap">
+          <div class="pathway-row">
+            <div class="p-node" id="pn-injury">🔴 Tissue Injury / Inflammation Signal</div>
+          </div>
+          <div class="pathway-row"><div class="p-arrow down">↓</div></div>
+          <div class="pathway-row">
+            <div class="p-node" id="pn-aa"><span class="glossary-term" tabindex="0" data-term="Arachidonic acid">Arachidonic Acid</span> (released from membranes)</div>
+          </div>
+          <div class="pathway-row"><div class="p-arrow down">↙&nbsp;&nbsp;&nbsp;&nbsp;↘</div></div>
+          <div class="pathway-row" style="gap:.5rem">
+            <div class="p-node" id="pn-cox1"><span class="glossary-term" tabindex="0" data-term="COX-1">COX-1</span><br/><small>(Constitutive)</small></div>
+            <div style="width:3rem;flex-shrink:0"></div>
+            <div class="p-node" id="pn-cox2"><span class="glossary-term" tabindex="0" data-term="COX-2">COX-2</span><br/><small>(Inducible + some constitutive)</small></div>
+          </div>
+          <div class="pathway-row" style="gap:5.5rem">
+            <div class="p-arrow down">↓</div>
+            <div class="p-arrow down">↓</div>
+          </div>
+          <div class="pathway-row" style="gap:.5rem">
+            <div class="p-node" id="pn-pg1" style="background:#FFF8E1;border-color:#C07C00;min-width:120px;font-size:.78rem">PGs (gastroprotection)<br/><span class="glossary-term" tabindex="0" data-term="Thromboxane A₂ (TXA₂)">TXA₂</span> (platelets)<br/>Renal PGs (perfusion)</div>
+            <div style="width:3rem;flex-shrink:0"></div>
+            <div class="p-node" id="pn-pg2" style="background:#FFF0F0;border-color:#C07C00;min-width:120px;font-size:.78rem">PGE₂ / PGI₂<br/>(pain, inflammation,<br/>fever)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="effect-panels" id="effect-panels" aria-live="polite" aria-label="Downstream effects based on current settings"></div>
+
+      <div class="feedback-box fb-info mt2" id="species-note-box">
+        <strong>🐾 Species Considerations</strong>
+        <p id="species-note-text">Select an NSAID type and toggle exposure ON to see species-specific notes.</p>
+      </div>
+
+      <div class="flex-gap mt2">
+        <button class="btn btn-primary" id="to-cases-btn">Continue to Patient Cases →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Screen 2: Patient Cases ─────────────────────────────────────── -->
+  <section id="screen-cases" class="section-hidden" aria-labelledby="cases-heading">
+    <div class="card">
+      <h2 id="cases-heading">Module 2 – Apply to a Patient</h2>
+      <p>Two fictional clinical cases follow. For each, review the presentation and select the most appropriate next step.</p>
+      <p class="conceptual-note">⚠️ These are entirely <strong>fictional</strong> educational scenarios. Names, signalments, and findings are invented for learning purposes only. No dosing or prescribing information is included or implied.</p>
+    </div>
+
+    <!-- Case A – Dog -->
+    <div class="card" id="case-dog-card">
+      <div class="case-banner">Case A – Dog <span>Fictional Scenario</span></div>
+      <h3 id="case-dog-heading">Buddy, a 9-year-old male neutered Labrador Retriever</h3>
+      <div class="case-grid" role="list" aria-label="Patient findings">
+        <div class="case-item" role="listitem"><strong>Presenting concern</strong>Progressive hindlimb stiffness, reduced activity, difficulty rising from rest — consistent with osteoarthritis</div>
+        <div class="case-item" role="listitem"><strong>Body condition</strong>Overweight (BCS 7/9)</div>
+        <div class="case-item" role="listitem"><strong>Current medications</strong>None reported</div>
+        <div class="case-item" role="listitem"><strong>Recent history</strong>Vomiting twice in past week; owner unsure if food-related</div>
+        <div class="case-item" role="listitem"><strong>Hydration</strong>Clinically well-hydrated on examination</div>
+        <div class="case-item" role="listitem"><strong>Bloodwork</strong>Not yet performed</div>
+      </div>
+      <p><strong>The owner asks about starting a long-term NSAID for Buddy's comfort. What is the most appropriate next step?</strong></p>
+      <div id="dog-choices" role="group" aria-labelledby="case-dog-heading">
+        <button class="choice-btn" data-case="dog" data-idx="0">A. Proceed immediately with a standard NSAID course without further workup, since NSAIDs are routinely well-tolerated in dogs.</button>
+        <button class="choice-btn" data-case="dog" data-idx="1">B. Obtain baseline bloodwork (including renal and hepatic parameters) and discuss the recent vomiting before initiating any NSAID therapy.</button>
+        <button class="choice-btn" data-case="dog" data-idx="2">C. Decline NSAIDs entirely and recommend rest only, since the dog is older and has been vomiting.</button>
+        <button class="choice-btn" data-case="dog" data-idx="3">D. Begin an NSAID and add a corticosteroid concurrently for a faster anti-inflammatory effect.</button>
+      </div>
+      <div id="dog-feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- Case B – Cat -->
+    <div class="card" id="case-cat-card">
+      <div class="case-banner">Case B – Cat <span>Fictional Scenario</span></div>
+      <h3 id="case-cat-heading">Luna, a 12-year-old female spayed Domestic Shorthair</h3>
+      <div class="case-grid" role="list" aria-label="Patient findings">
+        <div class="case-item" role="listitem"><strong>Presenting concern</strong>Decreased grooming, reluctance to jump, reduced interaction — signs potentially consistent with chronic pain or degenerative joint disease</div>
+        <div class="case-item" role="listitem"><strong>Current medications</strong>Methimazole (for previously diagnosed hyperthyroidism, now euthyroid on treatment)</div>
+        <div class="case-item" role="listitem"><strong>Recent bloodwork (3 months ago)</strong>Mildly elevated creatinine; SDMA at upper end of reference interval</div>
+        <div class="case-item" role="listitem"><strong>Water intake</strong>Mildly increased per owner report</div>
+        <div class="case-item" role="listitem"><strong>Hydration</strong>Clinically normal</div>
+        <div class="case-item" role="listitem"><strong>Body weight</strong>Stable</div>
+      </div>
+      <p><strong>Pain management is being considered for Luna. What is the most important next step before making any NSAID decision?</strong></p>
+      <div id="cat-choices" role="group" aria-labelledby="case-cat-heading">
+        <button class="choice-btn" data-case="cat" data-idx="0">A. Administer a full course of a dog-approved NSAID at a dog-equivalent dose, since cats share similar physiology.</button>
+        <button class="choice-btn" data-case="cat" data-idx="1">B. Obtain current renal function tests (creatinine, BUN, SDMA, urinalysis with USG), reassess her overall health status, and consult current feline-specific guidance before considering any NSAID.</button>
+        <button class="choice-btn" data-case="cat" data-idx="2">C. Since she is already on a medication, avoid any pain management and simply recheck in 6 months.</button>
+        <button class="choice-btn" data-case="cat" data-idx="3">D. Begin a short-term NSAID immediately without additional testing, since the previous bloodwork was only mildly abnormal.</button>
+      </div>
+      <div id="cat-feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="card section-hidden" id="to-reflect-wrap">
+      <div class="flex-gap">
+        <button class="btn btn-primary" id="to-reflect-btn">Continue to Reflection →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Screen 3: Reflection ────────────────────────────────────────── -->
+  <section id="screen-reflect" class="section-hidden" aria-labelledby="reflect-heading">
+    <div class="card">
+      <h2 id="reflect-heading">Module 3 – Reflect &amp; Connect</h2>
+      <div id="score-display"></div>
+      <div class="reflection-box">
+        <h3>Connecting Mechanism to Clinical Practice</h3>
+        <p>NSAIDs reduce pain and inflammation by inhibiting <span class="glossary-term" tabindex="0" data-term="COX (Cyclooxygenase)">COX</span> enzymes and decreasing <span class="glossary-term" tabindex="0" data-term="Prostaglandins (PGs)">prostaglandin</span> synthesis. That same mechanism is the source of their most important adverse effects:</p>
+        <ul style="padding-left:1.3rem;line-height:1.9;margin-top:.4rem">
+          <li><strong>GI effects:</strong> Inhibiting COX-1–derived <span class="glossary-term" tabindex="0" data-term="Gastroprotection">gastroprotective</span> prostaglandins can reduce mucus and bicarbonate secretion and impair mucosal blood flow, increasing risk of GI ulceration and perforation.</li>
+          <li><strong>Renal effects:</strong> <span class="glossary-term" tabindex="0" data-term="Renal prostaglandins">Renal prostaglandins</span> become critical for maintaining glomerular filtration when renal perfusion is compromised (e.g., dehydration, heart failure, hypotension, pre-existing kidney disease). NSAID use in these states can precipitate acute kidney injury.</li>
+          <li><strong>Hepatic effects:</strong> Idiosyncratic hepatotoxicity has been reported in dogs. Baseline liver enzyme assessment and monitoring during therapy is prudent for long-term use.</li>
+          <li><strong>Platelet effects:</strong> COX-1 inhibition can impair <span class="glossary-term" tabindex="0" data-term="Thromboxane A₂ (TXA₂)">TXA₂</span>-mediated platelet aggregation, relevant to patients with bleeding risk or those undergoing surgery.</li>
+          <li><strong>Species differences:</strong> Cats have reduced glucuronidation capacity (lower UGT activity) for many drugs, limiting their ability to metabolize and eliminate several NSAIDs. Very few NSAIDs have FDA approval for use in cats in the United States; decisions must account for labeled indications, available evidence, and regulatory requirements. Dogs and cats should not be assumed to share identical safety profiles for the same drug.</li>
+          <li><strong>Drug interactions:</strong> NSAIDs should not be combined with corticosteroids or other NSAIDs due to additive GI and renal risk. Adequate washout periods apply when switching between NSAIDs or from corticosteroids.</li>
+        </ul>
+        <p class="mt1"><strong>Key principle:</strong> The goal is to provide meaningful pain relief while protecting the individual patient. Risk stratification — through history, physical examination, and baseline diagnostics — is a core clinical skill, not a barrier to treatment.</p>
+      </div>
+
+      <div class="feedback-box fb-info mt2">
+        <strong>🧠 Self-Check Questions for Further Study</strong>
+        <ul style="padding-left:1.3rem;line-height:1.8;margin-top:.4rem">
+          <li>Why does the clinical significance of renal prostaglandins increase when a patient is dehydrated or hemodynamically compromised?</li>
+          <li>How does reduced glucuronidation capacity in cats affect their NSAID risk profile compared to dogs?</li>
+          <li>What patient factors would lead you to choose more frequent monitoring during NSAID therapy?</li>
+          <li>What washout considerations apply when transitioning a patient from a corticosteroid to an NSAID?</li>
+        </ul>
+      </div>
+
+      <div class="flex-gap mt2">
+        <button class="btn btn-orange" id="final-restart-btn" aria-label="Restart the simulation from the beginning">↺ Start Over</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer style="text-align:center;font-size:.78rem;color:#666;padding:1rem;border-top:1px solid var(--border)">
+  University of Florida – College of Veterinary Medicine &nbsp;|&nbsp; Educational simulation for veterinary students &nbsp;|&nbsp; Not for clinical use &nbsp;|&nbsp; No dosing information is included
+</footer>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────
+const state = {
+  screen: 'intro',
+  nsaidOn: false,
+  nsaidType: 'nonsel',
+  dogAnswered: false,
+  catAnswered: false,
+  dogCorrect: false,
+  catCorrect: false,
+  dogAttempts: 0,
+  catAttempts: 0
+};
+
+const $ = id => document.getElementById(id);
+const announce = msg => {
+  $('live-region').textContent = '';
+  setTimeout(() => { $('live-region').textContent = msg; }, 50);
+};
+
+// ── Screen management ──────────────────────────────────────────────────
+const screens = ['intro', 'science', 'cases', 'reflect'];
+const stepMap  = { intro: 0, science: 1, cases: 2, reflect: 3 };
+
+function showScreen(name) {
+  screens.forEach(s => $('screen-' + s).classList.toggle('section-hidden', s !== name));
+  state.screen = name;
+  updateStepper();
+  const main = $('main-content');
+  main.setAttribute('tabindex', '-1');
+  main.focus();
+  const labels = { intro: 'Introduction', science: 'Module 1: Explore the Science', cases: 'Module 2: Apply to a Patient', reflect: 'Module 3: Reflect and Connect' };
+  announce('Navigated to ' + labels[name]);
+}
+
+function updateStepper() {
+  const idx = stepMap[state.screen];
+  for (let i = 0; i < 4; i++) {
+    const el = $('step-' + i);
+    el.classList.toggle('active', i === idx);
+    el.classList.toggle('done',   i < idx);
+    el.setAttribute('aria-current', i === idx ? 'step' : 'false');
+  }
+}
+
+// ── Navigation ─────────────────────────────────────────────────────────
+$('start-btn').addEventListener('click',        () => showScreen('science'));
+$('to-cases-btn').addEventListener('click',     () => showScreen('cases'));
+$('to-reflect-btn').addEventListener('click',   () => { buildReflection(); showScreen('reflect'); });
+$('restart-btn').addEventListener('click',      restartSim);
+$('final-restart-btn').addEventListener('click',restartSim);
+
+// ── Glossary modal ─────────────────────────────────────────────────────
+let lastGlossaryTrigger = null;
+
+function openGlossary(trigger) {
+  lastGlossaryTrigger = trigger || $('glossary-btn');
+  $('glossary-modal').classList.add('open');
+  trapFocus($('glossary-modal'));
+  $('glossary-close').focus();
+  announce('Glossary opened.');
+}
+
+function closeGlossary() {
+  $('glossary-modal').classList.remove('open');
+  if (lastGlossaryTrigger) lastGlossaryTrigger.focus();
+  announce('Glossary closed.');
+}
+
+$('glossary-btn').addEventListener('click',  () => openGlossary($('glossary-btn')));
+$('glossary-close').addEventListener('click', closeGlossary);
+$('glossary-modal').addEventListener('keydown', e => { if (e.key === 'Escape') closeGlossary(); });
+$('glossary-modal').addEventListener('click',   e => { if (e.target === $('glossary-modal')) closeGlossary(); });
+
+document.querySelectorAll('.glossary-term').forEach(el => {
+  el.addEventListener('click',   ()  => openGlossary(el));
+  el.addEventListener('keydown', e   => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGlossary(el); } });
+});
+
+function trapFocus(modal) {
+  const focusable = modal.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  modal.addEventListener('keydown', function handler(e) {
+    if (e.key !== 'Tab') return;
+    if (!modal.classList.contains('open')) { modal.removeEventListener('keydown', handler); return; }
+    if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+    else            { if (document.activeElement === last)  { e.preventDefault(); first.focus(); } }
+  });
+}
+
+// ── Module 1: pathway ──────────────────────────────────────────────────
+const toggle         = $('nsaid-toggle');
+const nsaidStateLabel = $('nsaid-state-label');
+
+toggle.addEventListener('change', () => {
+  state.nsaidOn = toggle.checked;
+  toggle.setAttribute('aria-checked', state.nsaidOn ? 'true' : 'false');
+  nsaidStateLabel.textContent = state.nsaidOn ? 'ON' : 'OFF';
+  renderPathway();
+});
+
+$('type-nonsel').addEventListener('click', () => setNsaidType('nonsel'));
+$('type-sel').addEventListener('click',    () => setNsaidType('sel'));
+
+function setNsaidType(type) {
+  state.nsaidType = type;
+  $('type-nonsel').setAttribute('aria-pressed', type === 'nonsel' ? 'true' : 'false');
+  $('type-sel').setAttribute('aria-pressed',    type === 'sel'    ? 'true' : 'false');
+  renderPathway();
+}
+
+function renderPathway() {
+  const on   = state.nsaidOn;
+  const type = state.nsaidType;
+  const cox1Inhibited = on && type === 'nonsel';
+  const cox2Inhibited = on;
+
+  $('pn-cox1').classList.toggle('inhibited', cox1Inhibited);
+  $('pn-cox2').classList.toggle('inhibited', cox2Inhibited);
+  $('pn-pg1').classList.toggle('inhibited',  cox1Inhibited);
+  $('pn-pg2').classList.toggle('inhibited',  cox2Inhibited);
+
+  const panels = [
+    {
+      title: '🔥 Pain &amp; Inflammation',
+      nsaid: cox2Inhibited
+        ? '✅ Reduced — COX-2 inhibition decreases PGE₂/PGI₂ at inflammatory sites. This is the primary therapeutic goal.'
+        : null,
+      no: 'PGE₂ and PGI₂ sensitize nociceptors and promote vasodilation at injury sites.'
+    },
+    {
+      title: '🛡️ GI Mucosal Protection',
+      nsaid: cox1Inhibited
+        ? '⚠️ Reduced gastroprotection — COX-1–derived PGs normally stimulate mucus/bicarbonate secretion and maintain mucosal blood flow. Inhibiting COX-1 increases GI ulceration risk.'
+        : (on ? '➡️ Relatively spared — this agent has greater COX-2 selectivity, partially preserving COX-1–dependent gastroprotection. GI risk is not eliminated, however.' : null),
+      no: 'COX-1 constitutively produces prostaglandins that protect the gastric lining.'
+    },
+    {
+      title: '🫀 Renal Perfusion',
+      nsaid: cox1Inhibited
+        ? '⚠️ Risk in compromised patients — renal prostaglandins (from both COX-1 and COX-2) maintain glomerular filtration under physiological stress. NSAID use in dehydrated or hypotensive patients increases acute kidney injury risk.'
+        : (on ? '⚠️ Risk still present — renal COX-2 is constitutively expressed in the kidney. Even more COX-2–selective agents can impair renal prostaglandins in at-risk patients.' : null),
+      no: 'Under normal conditions, renal prostaglandins have a minor basal role. In dehydration, heart failure, or hypotension, they become critical for maintaining GFR.'
+    },
+    {
+      title: '🩸 Platelet Function',
+      nsaid: cox1Inhibited
+        ? '⚠️ Impaired — COX-1 in platelets produces TXA₂, which promotes aggregation. Non-selective NSAIDs reduce TXA₂ and can prolong bleeding time.'
+        : (on ? '➡️ Partially spared — platelet TXA₂ production is primarily COX-1–dependent; more COX-2–selective agents have less impact on platelets, though effect varies.' : null),
+      no: 'COX-1 in platelets generates TXA₂ to support normal hemostasis.'
+    }
+  ];
+
+  const container = $('effect-panels');
+  container.innerHTML = '';
+  panels.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'effect-panel ' + (on ? 'ep-nsaid' : 'ep-no');
+    const nsaidText = on ? (p.nsaid || '(No change predicted for this effect with this agent type)') : '';
+    div.innerHTML = `<div class="ep-title">${p.title}</div><div>${on ? nsaidText : p.no}</div>`;
+    container.appendChild(div);
+  });
+
+  let speciesText = '';
+  if (!on) {
+    speciesText = 'Toggle NSAID exposure ON to see species-specific clinical considerations.';
+  } else if (type === 'nonsel') {
+    speciesText = `<strong>Dogs:</strong> Multiple FDA-approved NSAIDs are available for dogs (e.g., for osteoarthritis and perioperative pain). Non-selective inhibition of COX-1 carries GI and platelet risk. Baseline and monitoring bloodwork (renal, hepatic) is recommended for long-term therapy.<br/><br/>
+      <strong>Cats:</strong> Cats have reduced glucuronidation capacity, limiting their ability to metabolize and excrete many NSAIDs. Aspirin, a non-selective NSAID, requires extended dosing intervals in cats due to this reduced clearance. Very few NSAIDs have FDA approval specifically for cats in the United States. The risk of GI, renal, and hepatic adverse effects is a significant safety concern. Decisions should follow current feline-specific guidance and labeled indications.`;
+  } else {
+    speciesText = `<strong>Dogs:</strong> Some more COX-2–selective NSAIDs are FDA-approved for dogs and are commonly used for osteoarthritis and postoperative pain management. While they may have a more favorable GI profile compared to non-selective agents, renal risk in compromised patients and hepatic monitoring remain important.<br/><br/>
+      <strong>Cats:</strong> Even among more COX-2–selective agents, the metabolic limitations in cats mean that drugs approved in other species cannot be assumed safe or appropriate. Renal and GI effects remain a concern. Only a very limited number of NSAIDs have been specifically studied and approved for cats in the U.S. As of this simulation's content, meloxicam is FDA-approved for a single perioperative injection in cats in the U.S.; repeated oral use is not FDA-approved in the U.S. for cats and carries significant safety warnings. The veterinarian must weigh evidence carefully.`;
+  }
+  $('species-note-text').innerHTML = speciesText;
+}
+
+renderPathway();
+
+// ── Module 2: Cases ────────────────────────────────────────────────────
+const caseData = {
+  dog: {
+    choices: [
+      {
+        correct: false, label: 'A',
+        fb: `<strong>Not the best approach.</strong> While NSAIDs are frequently used in dogs and can be very effective for osteoarthritis pain, proceeding without any workup overlooks important risk factors. Buddy is older, overweight, and has had recent vomiting — a potential early GI warning sign. Baseline renal and hepatic function testing before long-term NSAID therapy is a recognized standard of care in dogs, and this vomiting warrants investigation before introducing a drug that could worsen GI mucosal integrity.`
+      },
+      {
+        correct: true, label: 'B',
+        fb: `<strong>Best answer.</strong> This is the most prudent clinical approach. Before initiating long-term NSAID therapy in an older, overweight dog with recent vomiting, obtaining baseline bloodwork — including renal and hepatic parameters — allows you to identify subclinical disease that might increase adverse effect risk. The recent vomiting should be evaluated: it may be incidental, but it could also indicate early GI mucosal irritation. Understanding Buddy's baseline organ function helps guide whether NSAID therapy is appropriate, which agent to consider, and what monitoring frequency is warranted. The goal is not to withhold pain management, but to tailor it safely.`
+      },
+      {
+        correct: false, label: 'C',
+        fb: `<strong>Overly restrictive.</strong> Age and mild vomiting alone are not absolute contraindications to NSAID use in dogs. While caution and workup are appropriate, withholding pain management entirely and recommending rest only does not address Buddy's likely chronic discomfort and may worsen his quality of life. The appropriate path is thorough evaluation followed by a thoughtful, monitored treatment plan — not avoidance.`
+      },
+      {
+        correct: false, label: 'D',
+        fb: `<strong>Contraindicated combination.</strong> Concurrent use of an NSAID and a corticosteroid is a well-recognized contraindication due to significantly increased risk of GI ulceration and perforation. These drug classes should not be used together. If a switch between them is ever needed, an appropriate washout period is required.`
+      }
+    ]
+  },
+  cat: {
+    choices: [
+      {
+        correct: false, label: 'A',
+        fb: `<strong>Clinically dangerous reasoning.</strong> Dogs and cats do not share equivalent NSAID metabolism. Cats have significantly reduced glucuronidation capacity (lower UGT enzyme activity), meaning they metabolize and excrete many drugs — including several NSAIDs — much more slowly. Using a dog-approved NSAID at a dog-equivalent dose in a cat can cause serious toxicity, including GI ulceration, renal failure, and death. This approach also ignores Luna's pre-existing renal concerns and the limited FDA-approved options for cats in the U.S.`
+      },
+      {
+        correct: true, label: 'B',
+        fb: `<strong>Best answer.</strong> Luna has several factors demanding careful evaluation: she is a geriatric cat on a chronic medication (methimazole), has previously elevated renal markers (creatinine and SDMA), and has increased water intake — a potential sign of progressive renal disease. Because renal prostaglandins become critical for maintaining glomerular filtration in patients with impaired renal perfusion, NSAIDs can precipitate acute-on-chronic kidney injury in cats with pre-existing renal insufficiency. Up-to-date renal function testing is essential. Additionally, very few NSAIDs have FDA approval for repeated use in cats in the U.S., so current species-specific guidance must inform the decision. This does not mean pain management should be withheld — it means it should be approached rigorously.`
+      },
+      {
+        correct: false, label: 'C',
+        fb: `<strong>Inadequate response to patient need.</strong> Avoiding all pain management and deferring assessment dismisses Luna's likely chronic pain, which significantly affects feline quality of life. While her renal status requires careful evaluation, this warrants a comprehensive workup and thoughtful pain management plan — not inaction. Feline pain, including that from degenerative joint disease, is frequently undertreated; the clinician's role is to evaluate risk and select the safest appropriate strategy.`
+      },
+      {
+        correct: false, label: 'D',
+        fb: `<strong>Insufficient justification.</strong> "Mildly abnormal" renal markers in a cat should heighten concern, not provide reassurance. Creatinine and SDMA trends can indicate progressive chronic kidney disease (CKD), which is common in geriatric cats. Initiating an NSAID without current renal data means you cannot accurately assess risk — especially since the previous bloodwork is 3 months old and Luna's water intake has increased. Adequate current information is needed before proceeding.`
+      }
+    ]
+  }
+};
+
+function handleChoice(caseKey, idx) {
+  const choice    = caseData[caseKey].choices[idx];
+  const fbEl      = $(caseKey + '-feedback');
+  const choiceEls = document.querySelectorAll(`[data-case="${caseKey}"]`);
+
+  state[caseKey + 'Attempts']++;
+  choiceEls.forEach((el, i) => {
+    el.disabled = true;
+    if (i === idx) el.classList.add(choice.correct ? 'correct' : 'incorrect');
+  });
+
+  if (choice.correct) {
+    state[caseKey + 'Answered'] = true;
+    state[caseKey + 'Correct']  = true;
+    fbEl.innerHTML = `<div class="feedback-box fb-correct" role="alert"><strong>✅ Correct — ${choice.label}</strong><br/>${choice.fb}</div>`;
+    announce('Correct. Option ' + choice.label + ' selected.');
+  } else {
+    fbEl.innerHTML = `<div class="feedback-box fb-incorrect" role="alert">
+      <strong>❌ Not the best choice — ${choice.label}</strong><br/>${choice.fb}
+      <div class="mt1"><button class="btn btn-outline btn-sm" id="${caseKey}-retry-btn">↺ Try Again</button></div>
+    </div>`;
+    announce('Incorrect. Option ' + choice.label + ' selected. Review the feedback and try again.');
+    document.getElementById(caseKey + '-retry-btn').addEventListener('click', () => {
+      choiceEls.forEach(el => { el.disabled = false; el.classList.remove('correct','incorrect','selected'); });
+      fbEl.innerHTML = '';
+      announce('Try again. Select a different answer for the ' + (caseKey === 'dog' ? 'dog' : 'cat') + ' case.');
+    });
+  }
+
+  if (state.dogAnswered && state.catAnswered) {
+    $('to-reflect-wrap').classList.remove('section-hidden');
+    $('to-reflect-btn').focus();
+    announce('Both cases answered. You may continue to the reflection.');
+  }
+}
+
+document.querySelectorAll('.choice-btn').forEach(btn => {
+  btn.addEventListener('click', () => handleChoice(btn.dataset.case, parseInt(btn.dataset.idx, 10)));
+});
+
+// ── Module 3: Reflection ───────────────────────────────────────────────
+function buildReflection() {
+  const correct = (state.dogCorrect ? 1 : 0) + (state.catCorrect ? 1 : 0);
+  const scoreClass = correct === 2 ? 'fb-correct' : correct === 1 ? 'fb-partial' : 'fb-incorrect';
+  const scoreMsg   = correct === 2
+    ? 'You selected the best answer for both cases.'
+    : correct === 1
+    ? 'You selected the best answer for one of the two cases.'
+    : 'Consider reviewing the case feedback and the reflection below to reinforce key concepts.';
+
+  $('score-display').innerHTML = `
+    <div class="feedback-box ${scoreClass}" role="status" aria-label="Your score">
+      <span class="score-badge">${correct} / 2 best answers selected</span><br/>
+      ${scoreMsg}
+      <ul style="margin-top:.5rem;padding-left:1.2rem;line-height:1.8;font-size:.9rem">
+        <li>Case A (Buddy – dog): <strong>${state.dogCorrect ? '✅ Best answer selected' : '➡️ Best answer: B — Obtain baseline bloodwork and investigate the vomiting first'}</strong></li>
+        <li>Case B (Luna – cat): <strong>${state.catCorrect ? '✅ Best answer selected' : '➡️ Best answer: B — Obtain current renal function tests and consult feline-specific guidance'}</strong></li>
+      </ul>
+    </div>`;
+}
+
+// ── Restart ────────────────────────────────────────────────────────────
+function restartSim() {
+  Object.assign(state, { screen:'intro', nsaidOn:false, nsaidType:'nonsel', dogAnswered:false, catAnswered:false, dogCorrect:false, catCorrect:false, dogAttempts:0, catAttempts:0 });
+  toggle.checked = false;
+  toggle.setAttribute('aria-checked','false');
+  nsaidStateLabel.textContent = 'OFF';
+  setNsaidType('nonsel');
+  ['dog','cat'].forEach(k => {
+    document.querySelectorAll(`[data-case="${k}"]`).forEach(el => { el.disabled = false; el.classList.remove('correct','incorrect','selected'); });
+    $(k + '-feedback').innerHTML = '';
+  });
+  $('to-reflect-wrap').classList.add('section-hidden');
+  $('score-display').innerHTML = '';
+  renderPathway();
+  showScreen('intro');
+  announce('Simulation restarted.');
+}
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
